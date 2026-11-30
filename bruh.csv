@@ -1,0 +1,21 @@
+name,identificationNumber,dateOfBirth,gender,age,dateTimeOfAdmission,triageCategory,primaryDiagnosis,targetMinutes
+Sarjan Ramli bin Idris,790314-08-5541,1979-03-14,Male,45,2024-10-24 T08:00:00,Red,Severe Gunshot Blood Loss,0
+Siti Hajar binti Osman,651102-01-5214,1965-11-02,Female,59,2024-10-24 T08:05:00,Red,Acute Myocardial Infarction,0
+Tan Ah Kow,530819-10-5321,1953-08-19,Male,71,2024-10-24 T08:12:00,Red,Anaphylactic Shock,0
+Kugan a/l Murugan,980203-14-5893,1998-02-03,Male,26,2024-10-24 T08:20:00,Red,Severe Traumatic Brain Injury,0
+Muhammad Faiz bin Rosli,040718-03-0891,2004-07-18,Male,20,2024-10-24 T08:02:00,YellowHigh,Severe Asthma Attack,15
+Nurul Izzah binti Kamal,991209-10-6120,1999-12-09,Female,25,2024-10-24 T08:07:00,YellowHigh,Compound Fracture Right Femur,15
+Lim Wei Lun,920415-07-5433,1992-04-15,Male,32,2024-10-24 T08:10:00,YellowHigh,Acute Appendicitis,20
+Priya a/p Suresh,880622-08-5678,1988-06-22,Female,36,2024-10-24 T08:14:00,YellowHigh,Second Degree Burn >15%,20
+Chong Kar Meng,850130-14-5009,1985-01-30,Male,39,2024-10-24 T08:16:00,YellowLow,Closed Fracture Left Radius,30
+Danial Hafiz bin Zain,010911-05-5123,2001-09-11,Male,23,2024-10-24 T08:18:00,YellowLow,Renal Colic Severe Pain,30
+Alicia Wong Mei Ling,950505-13-5892,1995-05-05,Female,29,2024-10-24 T08:22:00,YellowLow,Deep Laceration on Forearm,30
+Haris bin Mukhtar,780824-02-5311,1978-08-24,Male,46,2024-10-24 T08:25:00,YellowLow,Dislocated Shoulder Joint,30
+Adam Rayyan bin Sofian,180214-10-0931,2018-02-14,Male,6,2024-10-24 T08:01:00,Green,Mild Pyrexia / Viral Fever,0
+Nur Aina binti Zahid,030310-06-5542,2003-03-10,Female,21,2024-10-24 T08:04:00,Green,Mild Ankle Sprain,0
+Muthu a/l Annamalai,610515-08-5221,1961-05-15,Male,63,2024-10-24 T08:09:00,Green,Chronic Knee Osteoarthritis,0
+Sarah Tan Jin Yi,001004-14-5784,2000-10-04,Female,24,2024-10-24 T08:13:00,Green,Superficial Abrasion,0
+Mohamad Alif bin Bakar,970119-01-5901,1997-01-19,Male,27,2024-10-24 T08:17:00,Green,Mild Upper Respiratory Infection,0
+Wong Siew Peng,721201-10-5340,1972-12-01,Female,52,2024-10-24 T08:21:00,Green,Tension Headache,0
+Farhana binti Azman,021115-04-5122,2002-11-15,Female,22,2024-10-24 T08:24:00,Green,Mild Allergic Urticaria,0
+Kavitha a/p Ramesh,960708-08-5912,1996-07-08,Female,28,2024-10-24 T08:28:00,Green,Sprained Right Ankle,0
