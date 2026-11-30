@@ -8,8 +8,9 @@ import java.util.function.BiFunction;
 public class Main {
     static File readFile;
     protected static Queue<Patient> greenZone;
-    protected  static LinkedList<Patient> redZone;
+    protected static LinkedList<Patient> redZone;
     protected static LinkedList<Patient> yellowZone;
+    protected static LinkedList<Patient> discharged;
 
     final static String FILE_NAME = "bruh.csv";
 
@@ -28,9 +29,9 @@ public class Main {
         insertPrompt();
     }
 
-    public static void searchPrompt()
+    public static Patient searchPrompt()
     {
-
+        boolean flag = false;
         String input = IO.readln("""
             -----------------------------------------------
             Search parameters:
@@ -54,14 +55,26 @@ public class Main {
         else
         {
             IO.println("Invalid input!");
-            return;
+            return null;
         }
-            
+        
+        // Search priority : red zone -> yellow zone -> green zone
         
         Patient founded = SearchUtility.searchLinkedList(redZone, dummyPatient, conditionFunction);
-        if (founded != null)
+
+        if (founded == null)
         {
-            IO.println("""
+            founded = SearchUtility.searchLinkedList(yellowZone, dummyPatient, conditionFunction);
+        }
+
+        if (founded == null)
+        {
+            founded = SearchUtility.searchQueue(greenZone, dummyPatient, conditionFunction);
+        }
+
+        if (flag)
+        {
+        IO.println("""
             -----------------------------------------------
             Search yields:
         """);
@@ -69,6 +82,8 @@ public class Main {
         } else {
             IO.println("Not found!");
         }
+
+        return founded;
     }
 
     public static void insertPrompt()
@@ -141,15 +156,15 @@ public class Main {
 
         Patient newPatient =
             new Patient(
-                name,            // 1
+                name,                   // 1
                 identificationNumber,   // 2
-                parsedDob,                  // 3
+                parsedDob,              // 3
                 patientSex,             // 4
                 age,                    // 5
-                today,           // 6
-                triage,           // 7
+                today,                  // 6
+                triage,                 // 7
                 primaryDiagnosis,       // 8    
-                parsedMinute         // 9
+                parsedMinute            // 9
             );
 
         // insertion according categories
@@ -167,6 +182,81 @@ public class Main {
         }
 
     }
+    
+    public static void upgradePatientTriageCategory()
+    {
+        Patient target = searchPrompt();
+        if (target == null)
+            return;
+        TriageCategory originalCategory = target.getTriageCategory();
+
+        String input = IO.readln("""
+            -----------------------------------------------
+            Triage:
+            (R)ed, (Y)ellow High, (y)ellow Low 
+        """);
+
+        // validate triage
+        TriageCategory newTriage;
+        if (input.compareToIgnoreCase("R") == 0)
+        {
+            newTriage = TriageCategory.Red;
+        } else if (input.compareToIgnoreCase("Y") == 0 && originalCategory != TriageCategory.YellowLow && originalCategory != TriageCategory.YellowHigh)
+        {
+            newTriage = TriageCategory.YellowHigh;
+            
+        } else if (input.compareToIgnoreCase("y") == 0 && originalCategory != TriageCategory.YellowLow)
+        {
+            newTriage = TriageCategory.YellowLow;
+        } else {
+            IO.print("Invalid triage input!");
+            return;
+        }
+    }
+
+    public static void removeGreenZonePatient()
+    {
+        Patient target = searchPrompt();
+        Queue<Patient> temp = new Queue<Patient>();
+        Patient value;
+        while(
+            (value = greenZone.dequeue()) != null
+        )
+        {
+            if (target.getIdentificationNumber() != value.getIdentificationNumber())
+                temp.enqueue(value);
+        }
+
+        while(
+            (value = greenZone.dequeue()) != null
+        )
+        {
+            temp.enqueue(value);
+        }
+
+        while(
+            (value = temp.dequeue()) != null
+        )
+        {
+            greenZone.enqueue(value);
+        }
+        
+    }
+
+    public static void dischargePatient()
+    {
+        Patient target = searchPrompt();
+        if (target == null)
+            return ;
+        String note = IO.readln("Discharge note : ");
+        target.setDischargeNote(note);
+
+        Patient value;
+        int i = 0;
+        while (
+            (value = )
+        )
+    }
 
     public static boolean searchICCondition(Patient value, Patient target)
     {
@@ -181,5 +271,4 @@ public class Main {
         String targetStr = target.getName().trim().toLowerCase();
         return valueStr.contains(targetStr);
     }
-    
 } 
