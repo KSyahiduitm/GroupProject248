@@ -212,6 +212,8 @@ public class Main {
             IO.print("Invalid triage input!");
             return;
         }
+
+        target.setTriageCategory(newTriage);
     }
 
     public static void removeGreenZonePatient()
@@ -223,8 +225,10 @@ public class Main {
             (value = greenZone.dequeue()) != null
         )
         {
-            if (target.getIdentificationNumber() != value.getIdentificationNumber())
-                temp.enqueue(value);
+            if (target.getIdentificationNumber() == value.getIdentificationNumber())
+                value.setAvailability(false);
+            
+            temp.enqueue(value);
         }
 
         while(
@@ -247,15 +251,43 @@ public class Main {
     {
         Patient target = searchPrompt();
         if (target == null)
-            return ;
+            return;
         String note = IO.readln("Discharge note : ");
         target.setDischargeNote(note);
+        target.setAvailability(false);
+        // LinkedList<Patient> list;
+        // Queue<Patient> queue;
 
-        Patient value;
-        int i = 0;
-        while (
-            (value = )
-        )
+        // switch (target.getTriageCategory())
+        // {
+        //     case TriageCategory.Red: {
+        //         list = redZone;
+        //         break;
+        //     }
+            
+        //     case TriageCategory.YellowHigh: {
+        //         list = yellowZone;
+        //         break;
+        //     }
+
+        //     case TriageCategory.YellowLow: {
+        //         list = yellowZone;
+        //         break;
+        //     }
+
+        //     case TriageCategory.Green: {
+        //         queue = greenZone;
+        //         break;
+        //     }
+        //     default: // this should be impossible, just make the intellisense happy
+        //         break;
+        // }
+
+        // Patient value;
+        // if (list != null)
+        // {
+
+        // }
     }
 
     public static boolean searchICCondition(Patient value, Patient target)
